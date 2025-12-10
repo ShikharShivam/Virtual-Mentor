@@ -26,8 +26,8 @@ const VoiceModal: React.FC<VoiceModalProps> = ({ isOpen, onClose, status, analys
       animationRef.current = requestAnimationFrame(draw);
       analyser.getByteFrequencyData(dataArray);
 
-      // Clear with slight transparency for trail effect
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.2)'; 
+      // Deep black background with slight fade for trail
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)'; 
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const barWidth = (canvas.width / bufferLength) * 2.5;
@@ -37,24 +37,23 @@ const VoiceModal: React.FC<VoiceModalProps> = ({ isOpen, onClose, status, analys
       for (let i = 0; i < bufferLength; i++) {
         barHeight = dataArray[i];
 
-        // Neon Gradient
+        // Lava Gold Gradient
         const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
-        gradient.addColorStop(0, '#8b5cf6'); // Violet
-        gradient.addColorStop(0.5, '#d946ef'); // Fuchsia
-        gradient.addColorStop(1, '#22d3ee'); // Cyan
+        gradient.addColorStop(0, '#B91C1C'); // Red 700
+        gradient.addColorStop(0.5, '#F97316'); // Orange 500
+        gradient.addColorStop(1, '#FBBF24'); // Amber 400
 
         ctx.fillStyle = gradient;
         
-        // Add glow
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#d946ef';
+        // Magma Glow
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = '#F59E0B'; // Amber 500
 
         ctx.fillRect(x, canvas.height - barHeight / 1.5, barWidth, barHeight / 1.5);
 
         x += barWidth + 1;
       }
       
-      // Reset shadow for next frame performance
       ctx.shadowBlur = 0;
     };
 
@@ -68,32 +67,32 @@ const VoiceModal: React.FC<VoiceModalProps> = ({ isOpen, onClose, status, analys
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020617]/90 backdrop-blur-md transition-opacity duration-300">
-      <div className="bg-slate-900/80 border border-white/10 rounded-3xl p-8 w-full max-w-md flex flex-col items-center relative shadow-[0_0_50px_rgba(139,92,246,0.15)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 transition-opacity duration-300">
+      <div className="bg-black border-2 border-amber-600/50 rounded-none p-10 w-full max-w-lg flex flex-col items-center relative shadow-[0_0_60px_rgba(245,158,11,0.2)]">
         
-        {/* Glowing Background Orb */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-fuchsia-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+        {/* Background Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-600/10 rounded-full blur-[80px] pointer-events-none"></div>
 
         {/* Header */}
-        <div className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-400 text-2xl font-bold brand-font mb-6 tracking-wide">
-          LIVE MENTOR
+        <div className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-red-500 text-4xl font-bold mb-8 tracking-widest uppercase" style={{fontFamily: '"Century Schoolbook", serif'}}>
+          Virtual Mentor Live
         </div>
 
         {/* Status Indicator */}
-        <div className="relative z-10 flex items-center gap-3 mb-8 bg-black/40 px-4 py-2 rounded-full border border-white/5">
-            <span className={`h-2.5 w-2.5 rounded-full shadow-[0_0_8px] ${
-                status === LiveConnectionState.CONNECTED ? 'bg-cyan-500 shadow-cyan-500 animate-pulse' :
-                status === LiveConnectionState.CONNECTING ? 'bg-yellow-500 shadow-yellow-500' : 'bg-red-500 shadow-red-500'
+        <div className="relative z-10 flex items-center gap-4 mb-10 bg-gray-900 border border-amber-900/50 px-6 py-3 rounded-full">
+            <span className={`h-4 w-4 rounded-full shadow-[0_0_12px] ${
+                status === LiveConnectionState.CONNECTED ? 'bg-amber-500 shadow-amber-500 animate-pulse' :
+                status === LiveConnectionState.CONNECTING ? 'bg-orange-600 shadow-orange-600' : 'bg-red-700 shadow-red-700'
             }`}></span>
-            <span className="text-slate-300 text-xs font-mono tracking-wider uppercase">{status}</span>
+            <span className="text-amber-100 text-sm font-bold tracking-widest uppercase">{status}</span>
         </div>
 
         {/* Visualizer Canvas */}
-        <div className="relative z-10 w-full h-40 bg-black/50 rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-inner">
-           <canvas ref={canvasRef} width={380} height={160} className="w-full h-full" />
+        <div className="relative z-10 w-full h-48 bg-gray-950 border-y-2 border-amber-900/30 mb-10">
+           <canvas ref={canvasRef} width={420} height={192} className="w-full h-full" />
            {status !== LiveConnectionState.CONNECTED && (
-             <div className="absolute inset-0 flex items-center justify-center text-cyan-500/50 text-sm font-mono animate-pulse">
-               {status === LiveConnectionState.CONNECTING ? '> INITIALIZING UPLINK...' : '> SIGNAL LOST'}
+             <div className="absolute inset-0 flex items-center justify-center text-amber-700 text-lg font-bold tracking-widest animate-pulse">
+               {status === LiveConnectionState.CONNECTING ? 'IGNITING UPLINK...' : 'CONNECTION SEVERED'}
              </div>
            )}
         </div>
@@ -102,14 +101,14 @@ const VoiceModal: React.FC<VoiceModalProps> = ({ isOpen, onClose, status, analys
         <div className="relative z-10 flex gap-4">
             <button 
                 onClick={onClose}
-                className="group bg-red-500/20 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/50 rounded-full p-6 transition-all transform hover:scale-110 shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]"
+                className="group bg-red-950/50 hover:bg-red-900 text-red-500 hover:text-red-100 border-2 border-red-800 rounded-full p-8 transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(185,28,28,0.3)]"
             >
-                <i className="fa-solid fa-phone-slash text-2xl"></i>
+                <i className="fa-solid fa-phone-slash text-3xl"></i>
             </button>
         </div>
         
-        <p className="relative z-10 mt-8 text-slate-400 text-xs text-center max-w-xs leading-relaxed">
-          <span className="text-cyan-400 font-bold">PRO TIP:</span> Speak naturally. I can hear your doubts.
+        <p className="relative z-10 mt-10 text-amber-700 text-sm text-center font-bold uppercase tracking-wider">
+          Speak clearly. Knowledge awaits.
         </p>
       </div>
     </div>

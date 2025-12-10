@@ -1,6 +1,6 @@
 {
-  "name": "ExamGuru AI",
-  "description": "Your expert AI mentor for competitive exams like SSC, Banking, Railways, and Teaching. Features real-time voice tutoring, mock tests, and study planning.",
+  "name": "Virtual Mentor",
+  "description": "Your expert AI Virtual Mentor for competitive exams globally. Features real-time multilingual voice tutoring, mock tests, and study planning.",
   "requestFramePermissions": [
     "microphone"
   ]

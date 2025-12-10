@@ -64,11 +64,12 @@ export class LiveService {
         },
         config: {
           responseModalities: [Modality.AUDIO],
-          systemInstruction: `You are an expert Competitive Exam Mentor (PhD level) for Reasoning, Quant, English, GK, Computer, and Teaching Aptitude. 
+          systemInstruction: `You are an expert Virtual Mentor for competitive exams (PhD level). 
           Your style is simple, step-by-step, and encouraging. 
           Speak naturally like a tutor. 
+          IMPORTANT: You are multilingual. If the user speaks Spanish, reply in Spanish. If Hindi, reply in Hindi. If English, reply in English.
           If asked about exams, help plan or explain topics.
-          Start conversations with a warm "Namaste!".`,
+          Start conversations warmly.`,
           speechConfig: {
             voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } }
           }
@@ -141,11 +142,7 @@ export class LiveService {
 
   async disconnect() {
     if (this.sessionPromise) {
-        // There is no explicit disconnect on the wrapper, but closing context/streams stops it effectively
-        // In a full implementation we might try to close the socket if exposed.
-        // For now, we clean up local resources.
         const session = await this.sessionPromise;
-        // Check if close exists on session, otherwise just clean up
         if(session && typeof session.close === 'function') {
             session.close();
         }
